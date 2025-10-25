@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Registration Form</title>
+        <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+        }
+        fieldset {
+            display: none;
+            border: none;
+        }
+        fieldset.active {
+            display: block;
+        }
+        .button-group {
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        button {
+            padding: 8px 12px;
+            border: none;
+            background: #007bff;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <form id="regForm">
+        <fieldset class="active">
+            <h2>Personal Info</h2>
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email" required>
+            <div class="button-group">
+                <button type="button" onclick="nextStep()">Next</button>
+            </div>
+        </fieldset>
+        <fieldset>
+            <h2>Address</h2>
+            <input type="text" placeholder="Street" required>
+            <input type="text" placeholder="City" required>
+            <input type="text" placeholder="Pincode" required>
+            <div class="button-group">
+                <button type="button" onclick="prevStep()">Previous</button>
+                <button type="button" onclick="nextStep()">Next</button>
+            </div>
+        </fieldset>
+        <fieldset>
+            <h2>Review & Submit</h2>
+            <p>Please check your details before submitting.</p>
+            <div class="button-group">
+                <button type="button" onclick="prevStep()">Previous</button>
+                <button type="submit">Submit</button>
+            </div>
+        </fieldset>
+    </form>
+
+    <script>
+        let currentStep = 0;
+        const fieldsets = document.querySelectorAll("fieldset");
+         function showStep(step) {
+            fieldsets.forEach((fs, index) => {
+                fs.classList.toggle("active", index === step);
+            });
+        }
+        function nextStep() {
+            if (currentStep < fieldsets.length - 1) {
+                currentStep++;
+                showStep(currentStep);
+            }
+        }
+        function prevStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        }
+         document.getElementById("regForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            alert("Form submitted successfully!");
+        });
+    </script>
+</body>
+</html>

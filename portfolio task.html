@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My Portfolio</title>
+        <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+        header {
+            background: #333;
+            color: #fff;
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #f39c12;
+        }
+        section {
+            padding: 80px 20px;
+            min-height: 100vh;
+        }
+
+        #about {
+            background: #f4f4f4;
+        }
+        #projects {
+            background: #eaeaea;
+        }
+        #contact {
+            background: #f4f4f4;
+        }
+        h1, h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        p {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 18px;
+        }
+        ul{
+            max-width:700px;
+            margin: 20px auto; 
+            font-size:18px;
+        }
+        </style>
+    </head>
+<body>
+    <header>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+    <section id="about">
+        <h1>About Me</h1>
+        <p>Hello! I'm Keerthi, a passionate Front-End Developer. I love building clean and responsive web interfaces using HTML, CSS, and JavaScript.</p>
+    </section>
+    <section id="projects">
+        <h2>My Projects</h2>
+        <p>Here are a few of my favorite projects:</p>
+        <ul>
+            <li>ETSY online shopping Website</li>
+            <li>Raido website</li>
+            <li>JavaScript Calculator</li>
+        </ul>
+    </section>
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <p>Email: <a href="mailto:keerthi@example.com">rvkeerthi2003@gmail.com</a></p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/keerthi-r-a04748255?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">Visit my profile</a></p>
+    </section>
+</body>
+</html>

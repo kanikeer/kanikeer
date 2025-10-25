@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>FAQ</title>
+        <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        .faq-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        details {
+            margin-bottom: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 12px;
+            background-color: #fafafa;
+        }
+        summary {
+            font-weight: bold;
+            cursor: pointer;
+        }
+        details[open] {
+            background-color: #e8f0fe;
+        }
+        p {
+            margin: 10px 0 0 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="faq-container">
+        <h2>Frontend Development FAQ</h2>
+        <details>
+            <summary>What is the difference between HTML, CSS, and JavaScript?</summary>
+            <p>HTML defines the structure of a webpage, CSS styles it, and JavaScript adds interactivity and dynamic behavior.</p>
+        </details>
+        <details>
+            <summary>What are semantic HTML elements?</summary>
+            <p>Semantic elements clearly describe their meaning in both the browser and the developer context, e.g., &lt;header&gt;, &lt;footer&gt;, &lt;article&gt;, &lt;section&gt;.</p>
+        </details>
+        <details>
+            <summary>What are CSS Flexbox and Grid?</summary>
+            <p>Flexbox is for one-dimensional layouts (row or column), while Grid is for two-dimensional layouts (rows and columns) to arrange elements more precisely.</p>
+        </details>
+        <details>
+            <summary>What is the difference between == and === in JavaScript?</summary>
+            <p>== checks for value equality with type coercion.<br>
+               === checks for strict equality (value and type must match).</p>
+        </details>
+    </div>
+
+</body>
+</html>

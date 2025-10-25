@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Product Table</title>
+        <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            background: #fff;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #007bff;
+            color: #fff;
+            cursor: pointer;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #e6f2ff;
+        }
+    </style>
+</head>
+<body>
+    <table id="productTable">
+        <thead>
+            <tr>
+                <th onclick="sortTable(0)">Product Name</th>
+                <th onclick="sortTable(1)">Category</th>
+                <th onclick="sortTable(2)">Price</th>
+                <th onclick="sortTable(3)">Stock</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Laptop</td>
+                <td>Electronics</td>
+                <td>75000</td>
+                <td>25</td>
+            </tr>
+            <tr>
+                <td>Chair</td>
+                <td>Furniture</td>
+                <td>3500</td>
+                <td>40</td>
+            </tr>
+            <tr>
+                <td>Phone</td>
+                <td>Electronics</td>
+                <td>25000</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>Table</td>
+                <td>Furniture</td>
+                <td>5000</td>
+                <td>30</td>
+            </tr>
+            <tr>
+                <td>Headphones</td>
+                <td>Accessories</td>
+                <td>2000</td>
+                <td>80</td>
+            </tr>
+        </tbody>
+    </table>
+    <script>
+    let ascending = true;
+    function sortTable(col) {
+    let table = document.getElementById("productTable");
+    let rows = Array.from(table.rows).slice(1); 
+    rows.sort((a, b) => {
+        let A = a.cells[col].innerText;
+        let B = b.cells[col].innerText;
+        let numA = parseFloat(A);
+        let numB = parseFloat(B);
+        let isNumber = !isNaN(numA) && !isNaN(numB);
+        if (isNumber) {
+            return ascending ? numA - numB : numB - numA;
+        } else {
+            return ascending ? A.localeCompare(B) : B.localeCompare(A);
+        }
+    });
+    rows.forEach(r => table.tBodies[0].appendChild(r));
+    ascending = !ascending; 
+    }
+</script>
+</body>
+</html>

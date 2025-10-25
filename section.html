@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Accordion</title>
+        <style>
+        body { 
+            font-family: Arial;
+             padding: 50px; 
+            }
+            .accordion {
+                background: #f1f1f1;
+                border-radius: 5px;
+                margin-bottom: 10px;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+            .accordion button {
+                width: 100%;
+                padding: 15px;
+                text-align: left;
+                border: none;
+                background: #007BFF;
+                color: #fff;
+                cursor: pointer;
+                outline: none;
+                font-size: 1rem;
+            }
+            .panel {
+                padding: 0 15px;
+                background: #fafafa;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+        </style>
+    </head>
+<body>
+    <h1>Accordion</h1>
+    <div class="accordion">
+        <button>Section 1</button>
+        <div class="panel">
+            <p>Content for section 1.</p>
+        </div>
+    </div>
+    <div class="accordion">
+        <button>Section 2</button>
+        <div class="panel">
+            <p>Content for section 2.</p>
+        </div>
+    </div>
+    <div class="accordion">
+        <button>Section 3</button>
+        <div class="panel">
+            <p>Content for section 3.</p>
+        </div>
+    </div>
+    <script>
+    const accordions = document.querySelectorAll(".accordion button");
+    accordions.forEach(btn => {
+        btn.addEventListener("click", function(){
+            accordions.forEach(b => {
+                if(b !== btn) {
+                    b.nextElementSibling.style.maxHeight = null;
+                }
+            });
+            const panel = btn.nextElementSibling;
+            if(panel.style.maxHeight){
+            panel.style.maxHeight = null;
+        } else {
+            panel.style.maxHeight = panel.scrollHeight + "px";
+        }
+        });
+        });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
+        <title>Button Hover Effects</title>
+        <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            padding: 50px;
+            background: #f4f4f4;
+        }
+        .btn {
+            padding: 12px 25px;
+            font-size: 16px;
+            border: 2px solid #007BFF;
+            border-radius: 5px;
+            background: #fff;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            color: #fff;
+            background: #007BFF;
+        }
+        .btn:after {
+            content: '';
+            position: absolute;
+            background: rgba(255,255,255,0.3);
+            width: 100px;
+            height: 100px;
+            top: 50%;
+            left: 50%;
+            border-radius: 50%;
+            opacity: 0;
+        }
+        .btn:active:after {
+            opacity: 1;
+            transition: 0s;
+        }
+    </style>
+</head>
+<body>
+    <button class="btn">Fade Color</button>
+    <button class="btn">Ripple Effect</button>
+</body>
+</html>

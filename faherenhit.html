@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Temperature Converter</title>
+        <style>
+        body { 
+            font-family: Arial; 
+            text-align:center; 
+            padding:50px; 
+        }
+        input { 
+            padding: 10px; 
+            width:150px; 
+            margin:5px; 
+        }
+        button { 
+            padding: 10px 20px; 
+            margin:5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Temperature Converter</h1>
+    <input id="temp"type="number" placeholder="Enter value">
+    <select id="unit">
+        <option value="C">Celsius</option>
+        <option value="F">Fahrenheit</option>
+    </select>
+    <button onclick="convert()">Convert</button>
+    <p id="result"></p>
+    
+    <script>
+    function convert(){
+        const val = parseFloat(document.getElementById('temp').value);
+        if(isNaN(val)){
+            alert("Please enter a valid number");
+            return;
+        }
+        const unit = document.getElementById('unit').value;
+        let res;
+        if(unit==='C'){
+            res = (val * 9/5) + 32 + " °F";
+        } else {
+            res = (val - 32) * 5/9 + " °C";
+        }
+        document.getElementById('result').textContent = "Convert: " + res;
+    }
+</script>
+
+</body>
+</html>

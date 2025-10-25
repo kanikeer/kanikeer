@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>profile Tabs</title>
+        <style>
+        body { 
+            font-family: Arial; 
+            padding: 50px; 
+        }
+        .tab-buttons button {
+            padding: 10px 20px;
+            cursor: pointer;
+            border: none;
+            background: #f1f1f1;
+            margin-right: 5px;
+            transition: background 0.3s;
+        }
+        .tab-buttons button.active {
+            background: #007BFF;
+            color: #fff;
+        }
+        .tab-content {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-top: 10px;
+        }
+        .tab-content1 {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tab Interface</h1>
+    <div class="tab-buttons">
+        <button class="active" onclick="openTab('profile')">Profile</button>
+        <button onclick="openTab('settings')">Settings</button>
+        <button onclick="openTab('contact')">Contact</button>
+    </div>
+    <div id="profile" class="tab-content">This is Profile content.</div>
+    <div id="settings" class="tab-content1">This is Settings content.</div>
+    <div id="contact" class="tab-content1">This is Contact content.<br>Name<br>Email</div>
+    
+    <script>
+    function openTab(id, btn){
+        document.querySelectorAll('.tab-content').forEach(c => c.style.display='none');
+        document.getElementById(id).style.display='block';
+        document.querySelectorAll('.tab-buttons button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+    </script>
+
+</body>
+</html>
